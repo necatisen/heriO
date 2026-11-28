@@ -33,6 +33,8 @@ export default function RootLayout() {
               <Stack.Screen name="auth/register" options={{ animation: 'fade_from_bottom' }} />
               <Stack.Screen name="auth/forgot-password" />
               <Stack.Screen name="auth/reset-password" options={{ animation: 'fade', gestureEnabled: false }} />
+              <Stack.Screen name="auth/mfa" options={{ animation: 'fade', gestureEnabled: false }} />
+              <Stack.Screen name="security/two-factor" />
               <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
               <Stack.Screen name="complete-profile" options={{ animation: 'fade', gestureEnabled: false }} />
               <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />

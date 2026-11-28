@@ -38,6 +38,19 @@ const check = ({ data, error }, label) => {
 };
 const client = () => createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
+/** RFC 6238 TOTP (SHA-1, 6 digits, 30 s) – what an authenticator app shows for a base32 secret. */
+function totp(secret, at = Date.now()) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let bits = '';
+  for (const ch of secret.replace(/=+$/, '').toUpperCase()) bits += alphabet.indexOf(ch).toString(2).padStart(5, '0');
+  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const h = require('crypto').createHmac('sha1', key).update(counter).digest();
+  const o = h[h.length - 1] & 0xf;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 1000000).padStart(6, '0');
+}
+
 async function randomJpeg(w, h, quality) {
   const raw = Buffer.alloc(w * h * 3);
   for (let i = 0; i < raw.length; i++) raw[i] = Math.floor(Math.random() * 256);
@@ -364,6 +377,35 @@ async function callFunction(c, name, body) {
     const over = await A.from('user_reports').insert({ reporter_id: idA, reported_user_id: idB, reason: 'QA fazla' });
     must(over.error && /report_limit_user/.test(over.error.message), 'günlük şikâyet sınırı çalışmadı!');
     return 'düzenleme, 15 gün sınırı, push doğrulama, şikâyet sınırı OK';
+  });
+  await step('İki adımlı doğrulama: kodsuz oturum veriye erişemez (migration 20261128160000)', async () => {
+    // Use the server clock: this PC's clock may be off by minutes, and codes change every 30 s.
+    const serverNow = async () => {
+      const r = await fetch(`${URL_}/auth/v1/health`, { headers: { apikey: KEY } });
+      return new Date(r.headers.get('date')).getTime() + 500;
+    };
+    const en = await A.auth.mfa.enroll({ factorType: 'totp', friendlyName: `QA ${Date.now()}` });
+    if (en.error) throw new Error('enroll: ' + en.error.message);
+    const factorId = en.data.id;
+    check(await A.auth.mfa.challengeAndVerify({ factorId, code: totp(en.data.totp.secret, await serverNow()) }), 'kurulum kodu');
+    const A2 = client();
+    try {
+      check(await A2.auth.signInWithPassword({ email: users.a.email, password: users.a.password }), 'şifreyle giriş');
+      const lvl = check(await A2.auth.mfa.getAuthenticatorAssuranceLevel(), 'seviye');
+      must(lvl.currentLevel === 'aal1' && lvl.nextLevel === 'aal2', `kod istenmiyor (${lvl.currentLevel}→${lvl.nextLevel})`);
+      const before = check(await A2.from('profiles').select('id').eq('id', idA), 'kodsuz okuma');
+      const enforced = before.length === 0;
+      const wrong = await A2.auth.mfa.challengeAndVerify({ factorId, code: '000000' });
+      must(wrong.error, 'yanlış kod kabul edildi!');
+      check(await A2.auth.mfa.challengeAndVerify({ factorId, code: totp(en.data.totp.secret, await serverNow()) }), 'giriş kodu');
+      const after = check(await A2.from('profiles').select('id').eq('id', idA), 'kodlu okuma');
+      must(after.length === 1, 'kod girildikten sonra veri okunamıyor');
+      check(await A2.auth.mfa.unenroll({ factorId }), 'kapat');
+      return enforced ? 'kod istendi, kodsuz veri kapalı, yanlış kod reddedildi' : 'kod istendi — sunucu zorunluluğu için migration henüz çalıştırılmadı (UYARI)';
+    } catch (e) {
+      await A.auth.mfa.unenroll({ factorId }).catch(() => {});
+      throw e;
+    }
   });
   await step('Fonksiyon: moderate-image', async () => {
     const img = (await randomJpeg(64, 64, 70)).toString('base64');

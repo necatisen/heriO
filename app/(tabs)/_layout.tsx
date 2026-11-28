@@ -17,6 +17,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { registerPushToken, setNotificationHandler } from '@/lib/pushNotifications';
 import { needsProfileCompletion } from '@/lib/profileCompletion';
 import { loadMyBan } from '@/lib/staff';
+import { needsMfaChallenge } from '@/lib/mfa';
 import { L } from '@/lib/l10n';
 import { useRouter, type Href } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -78,6 +79,21 @@ export default function TabLayout() {
   useEffect(() => {
     if (needsProfileCompletion(user)) router.replace('/complete-profile' as Href);
   }, [user]);
+
+  // Two-step verification: a session that has not entered the code yet (e.g. Google sign-in, app restart) goes to the code screen.
+  useEffect(() => {
+    if (!user?.id) return;
+    const check = () => {
+      needsMfaChallenge().then((need) => {
+        if (need) router.replace('/auth/mfa' as Href);
+      });
+    };
+    check();
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') check();
+    });
+    return () => sub.remove();
+  }, [user?.id]);
 
   // Banned / suspended accounts: tell the person and sign out (checked on start and when the app comes back).
   useEffect(() => {

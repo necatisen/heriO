@@ -10,7 +10,7 @@ import { supabase } from '@/lib/supabase';
 import { readCache, writeCache, clearCache } from '@/lib/cache';
 import { uploadPendingAvatar } from '@/lib/pendingAvatar';
 
-const EMAIL_CONFIRMED_URL = 'https://necatisen.github.io/birthchat/email-confirmed';
+import { EMAIL_CONFIRMED_URL } from '@/lib/authEmail';
 import { useLanguage, isSupportedLanguage } from '@/contexts/LanguageContext';
 
 WebBrowser.maybeCompleteAuthSession();

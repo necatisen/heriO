@@ -2,16 +2,18 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Platform, 
 import type { Language } from '@/lib/i18n';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Settings as SettingsIcon, LogOut, Globe, Palette, Trash2, Mail, Check, FileText, X, ShoppingBag, FileCheck, Shield, Cake, ShieldCheck } from 'lucide-react-native';
+import { Settings as SettingsIcon, LogOut, Globe, Palette, Trash2, Mail, Check, FileText, X, ShoppingBag, FileCheck, Shield, Cake, ShieldCheck, KeyRound } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme, THEMES, THEME_TYPES, type ThemeType , type Theme } from '@/contexts/ThemeContext';
 import { useRouter, type Href } from 'expo-router';
 import { supabase } from '@/lib/supabase';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { loadShareBirthday, saveShareBirthday } from '@/lib/birthdayGreetings';
 import { loadBirthDateExact } from '@/lib/birthday';
 import { getMyStaffRole, type StaffRole } from '@/lib/staff';
+import { verifiedTotpFactorId } from '@/lib/mfa';
+import { useFocusEffect } from 'expo-router';
 import { getErrorLogs, clearErrorLogs, ErrorLog } from '@/lib/errorLogger';
 import { paymentsEnabledSync } from '@/lib/payments';
 
@@ -46,6 +48,12 @@ export default function SettingsScreen() {
   const [blockedUsers, setBlockedUsers] = useState<any[]>([]);
   const [shareBday, setShareBday] = useState(false);
   const [staffRole, setStaffRoleState] = useState<StaffRole | null>(null);
+  const [twoFactorOn, setTwoFactorOn] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      verifiedTotpFactorId().then((id) => setTwoFactorOn(!!id));
+    }, [])
+  );
 
   useEffect(() => {
     getMyStaffRole(user?.id, true).then(setStaffRoleState);
@@ -393,6 +401,19 @@ export default function SettingsScreen() {
               </View>
             </TouchableOpacity>
           ) : null}
+          <TouchableOpacity
+            style={[styles.settingItem, { borderBottomColor: theme.border }]}
+            onPress={() => router.push('/security/two-factor' as Href)}>
+            <View style={[styles.settingLeft, { flex: 1 }]}>
+              <KeyRound size={24} color={theme.primary} />
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.settingText, { color: theme.text }]}>{L('İki adımlı doğrulama', 'Two-step verification')}</Text>
+                <Text style={{ color: twoFactorOn ? '#16A34A' : theme.textSecondary, fontSize: 12, marginTop: 2, fontWeight: twoFactorOn ? '700' : '400' }}>
+                  {twoFactorOn ? L('Açık', 'On') : L('Kapalı · Hesabını ekstra koru', 'Off · Extra protection for your account')}
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
           <TouchableOpacity
             style={[styles.settingItem, { borderBottomColor: theme.border }]}
             onPress={handleViewBlockedUsers}>

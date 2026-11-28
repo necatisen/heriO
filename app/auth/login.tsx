@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useTheme , type Theme } from '@/contexts/ThemeContext';
 import { authErrorMessage } from '@/lib/authErrors';
+import { resendConfirmation, RESEND_COOLDOWN_S } from '@/lib/authEmail';
+import { needsMfaChallenge } from '@/lib/mfa';
 import GoogleIcon from '@/components/GoogleIcon';
 import {
   View,
@@ -12,7 +14,7 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Mail, Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
@@ -42,6 +44,30 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  // Unconfirmed account: offer to send the confirmation email again (with a cooldown).
+  const [needsConfirm, setNeedsConfirm] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+  const [resending, setResending] = useState(false);
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  const handleResend = async () => {
+    if (resending || resendIn > 0) return;
+    setResending(true);
+    try {
+      await resendConfirmation(email);
+      setError('');
+      setSuccess(L('Onay e-postası {0} adresine tekrar gönderildi. Gelen kutunu ve spam klasörünü kontrol et.', 'We sent the confirmation email to {0} again. Check your inbox and spam folder.', [email.trim()]));
+      setResendIn(RESEND_COOLDOWN_S);
+    } catch (e: any) {
+      setError(e?.message || L('E-posta gönderilemedi.', 'Could not send the email.'));
+    } finally {
+      setResending(false);
+    }
+  };
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
@@ -100,9 +126,10 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     setError('');
     setSuccess('');
+    setNeedsConfirm(false);
 
     if (!email || !password) {
-      setError('Lütfen tüm alanları doldurun');
+      setError(L('Lütfen tüm alanları doldurun', 'Please fill in all fields'));
       return;
     }
 
@@ -114,8 +141,10 @@ export default function LoginScreen() {
       await setOnboardingSeen().catch(() => {});
       const successMessage = L('Giriş başarılı! Yönlendiriliyor...', 'Login successful! Redirecting...');
       setSuccess(successMessage);
+      // Two-step verification on: ask for the authenticator code before entering the app.
+      const mfa = await needsMfaChallenge();
       setTimeout(() => {
-        router.replace('/(tabs)');
+        router.replace((mfa ? '/auth/mfa' : '/(tabs)') as Href);
       }, 500);
     } catch (error: any) {
       console.error('Login error:', error);
@@ -124,6 +153,7 @@ export default function LoginScreen() {
         setError(L('E-posta veya şifre hatalı', 'Email or password is incorrect'));
       } else if (error.message?.includes('Email not confirmed')) {
         setError(authErrorMessage(error.message));
+        setNeedsConfirm(true);
       } else if (error.message?.includes('Database error')) {
         setError(L('Veritabanı hatası. Lütfen daha sonra tekrar deneyin.', 'Database error. Please try again later.'));
       } else {
@@ -167,6 +197,22 @@ export default function LoginScreen() {
               <View style={styles.errorContainer}>
                 <Text style={styles.errorText}>{error}</Text>
               </View>
+            ) : null}
+
+            {needsConfirm ? (
+              <TouchableOpacity
+                style={[styles.resendButton, (resending || resendIn > 0) && { opacity: 0.55 }]}
+                onPress={handleResend}
+                disabled={resending || resendIn > 0}>
+                <Mail size={18} color="#1D4ED8" />
+                <Text style={styles.resendText}>
+                  {resending
+                    ? L('Gönderiliyor...', 'Sending...')
+                    : resendIn > 0
+                      ? L('Tekrar göndermek için {0} sn', 'Send again in {0}s', [resendIn])
+                      : L('Onay e-postasını tekrar gönder', 'Send the confirmation email again')}
+                </Text>
+              </TouchableOpacity>
             ) : null}
 
             {success ? (
@@ -454,6 +500,18 @@ const createStyles = (t: Theme) =>
     fontWeight: '700',
     color: t.primary,
   },
+  resendButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#E8F0FF',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    marginBottom: 16,
+  },
+  resendText: { color: '#1D4ED8', fontSize: 14, fontWeight: '700' },
   errorContainer: {
     backgroundColor: '#FFE5E5',
     padding: 12,
