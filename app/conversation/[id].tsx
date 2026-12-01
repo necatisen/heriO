@@ -1116,9 +1116,9 @@ export default function ConversationScreen() {
                             {isMine && !item.is_deleted && (
                               <View style={styles.readIndicator}>
                                 {item.is_read ? (
-                                  <CheckCheck size={12} color="#1D9BF0" />
+                                  <CheckCheck size={15} color="#FFFFFF" strokeWidth={2.8} />
                                 ) : (
-                                  <Check size={12} color="rgba(255,255,255,0.7)" />
+                                  <Check size={13} color="rgba(255,255,255,0.7)" />
                                 )}
                               </View>
                             )}
@@ -1173,9 +1173,9 @@ export default function ConversationScreen() {
                         {isLastInGroup && isMine && !item.is_deleted && (
                           <View style={styles.readIndicatorText}>
                             {item.is_read ? (
-                              <CheckCheck size={12} color="#1D9BF0" />
+                              <CheckCheck size={15} color="#FFFFFF" strokeWidth={2.8} />
                             ) : (
-                              <Check size={12} color="rgba(255,255,255,0.7)" />
+                              <Check size={13} color="rgba(255,255,255,0.7)" />
                             )}
                           </View>
                         )}

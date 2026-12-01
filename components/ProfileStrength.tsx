@@ -25,11 +25,11 @@ type Step = { key: string; done: boolean; w: number; emoji: string; tip: string;
 /** Fields that make a profile attractive, with their weight, a hint and why it matters. Weights add up to 100. */
 function checklist(p: P, photoCount: number, interestsCount: number): Step[] {
   return [
-    { key: 'avatar', done: !!p?.profile_picture, w: 18, emoji: '📸', action: 'photo', tip: L('Profil fotoğrafı ekle', 'Add a profile photo'), why: L('Fotoğrafsız profiller neredeyse hiç beğeni almaz.', 'Profiles without a photo get almost no likes.') },
+    { key: 'avatar', done: !!p?.profile_picture, w: 18, emoji: '📸', action: 'photo', tip: L('Profil fotoğrafı ekle', 'Add a profile photo'), why: L('İnsanlar önce fotoğrafına bakar.', 'People look at your photo first.') },
     { key: 'photos', done: photoCount >= 3, w: 12, emoji: '🖼️', action: 'photo', tip: L('En az 3 fotoğraf ekle', 'Add at least 3 photos'), why: L('Farklı ortamlardan fotoğraflar güven verir.', 'Photos from different moments build trust.') },
     { key: 'bio', done: (p?.bio || '').trim().length >= 20, w: 14, emoji: '✍️', action: 'bio', tip: L('Kendini 2 cümleyle anlat', 'Describe yourself in 2 sentences'), why: L('İlk mesaj genelde biyografinden çıkar.', 'First messages usually start from your bio.') },
     { key: 'interests', done: interestsCount >= 3, w: 12, emoji: '🎯', action: 'interests', tip: L('En az 3 ilgi alanı / aktivite seç', 'Pick at least 3 interests / activities'), why: L('Ortak hobiler eşleşmede öne çıkarır.', 'Shared hobbies boost you in matches.') },
-    { key: 'verify', done: p?.verification_status === 'verified', w: 14, emoji: '✅', action: 'verify', tip: L('Doğrula, mavi tik al', 'Verify and get the blue tick'), why: L('Doğrulanmış profiller daha çok güven ve yanıt alır.', 'Verified profiles get more trust and replies.') },
+    { key: 'verify', done: p?.verification_status === 'verified', w: 14, emoji: '✅', action: 'verify', tip: L('Doğrula, mavi tik al', 'Verify and get the blue tick'), why: L('Mavi rozet karşındakine güven verir.', 'The blue badge helps others trust you.') },
     { key: 'goal', done: !!p?.relationship_goal, w: 8, emoji: '❤️', action: 'goal', tip: L('Ne aradığını seç', 'Say what you are looking for'), why: L('Aynı şeyi arayan kişilerle buluşursun.', 'Meet people who want the same thing.') },
     { key: 'languages', done: Array.isArray(p?.languages) && p.languages.length > 0, w: 5, emoji: '🗣️', action: 'languages', tip: L('Konuştuğun dilleri ekle', 'Add the languages you speak'), why: L('Yabancı kullanıcılarla tanışmanı kolaylaştırır.', 'Makes it easier to meet people from abroad.') },
     { key: 'profession', done: !!p?.profession, w: 5, emoji: '💼', action: 'profession', tip: L('Mesleğini ekle', 'Add your profession'), why: L('Sohbet başlatmak için güzel bir konu.', 'A good topic to start a chat.') },
@@ -109,7 +109,7 @@ export default function ProfileStrength({
           </View>
           <Text style={[styles.sub, { color: theme.textSecondary }]}>
             {score < 50
-              ? L('Profilin yarım. Tam profiller 3 kat daha fazla eşleşme alır.', 'Your profile is half empty. Complete profiles get 3x more matches.')
+              ? L('Profilin yarım. Tamamla, seni daha iyi tanısınlar.', 'Your profile is half empty. Complete it so people can get to know you.')
               : L('Az kaldı! {0} adım daha tamamla, daha çok kişi seni görsün.', 'Almost there! {0} more steps and more people will see you.', [missing.length])}
           </Text>
         </View>
