@@ -1,0 +1,40 @@
+﻿===== UYGULAMA ADI =====
+Birthchat : Rencontres & Chat
+
+===== KISA AÇIKLAMA =====
+Trouvez votre jumeau d’anniversaire, rejoignez des plans et discutez.
+
+===== TAM AÇIKLAMA =====
+Birthchat est une application de rencontre et de discussion pour faire connaissance autour d’un anniversaire, d’un plan ou de centres d’intérêt communs.
+
+🎂 JUMEAUX D’ANNIVERSAIRE
+Trouvez des personnes nées le même jour que vous et envoyez un mot d’anniversaire. Si elles vous remercient, une discussion s’ouvre. Apparaître dans la liste est votre choix ; votre date de naissance n’est pas affichée aux autres sur votre profil.
+
+📅 SE RENCONTRER AUTOUR D’UN PLAN
+Un café, un concert ou une soirée jeux ? Partagez votre plan ou demandez à en rejoindre un. Vous choisissez qui accepter, puis la discussion s’ouvre.
+
+✨ SCORE DE COMPATIBILITÉ
+Swipez, aimez et matchez. Voyez votre compatibilité selon l’objectif de relation, l’âge, la ville et le mode de vie, et pourquoi vous avez matché.
+
+🛡️ BADGE BLEU PAR VÉRIFICATION DU VISAGE
+Tournez la tête, clignez des yeux, souriez : terminez le test de présence et recevez un badge bleu. La vérification est facultative et votre selfie n’est pas conservé.
+
+💬 MESSAGERIE SIMPLE
+Envoyez messages et photos, répondez, réagissez avec des emojis et voyez quand votre message est lu. Pas d’affinité ? Fermez la discussion poliment.
+
+🔐 VOUS GARDEZ LE CONTRÔLE
+• Bloquez ou signalez une personne ; des modérateurs examinent les signalements
+• Protégez votre compte avec la vérification en deux étapes, facultative
+• Supprimez votre compte dans l’application quand vous voulez
+
+❤️ QUI VOUS AIME ?
+Voyez qui vous aime, qui vous avez aimé et qui a visité votre profil.
+
+🌍 7 LANGUES
+Türkçe, English, Deutsch, Français, Español, Русский et العربية.
+
+Birthchat est réservé aux adultes de 18 ans et plus. Notre base de données est hébergée dans l’Union européenne. Vos données ne sont ni vendues ni partagées à des fins publicitaires.
+
+Rencontrez-vous dans un lieu public et dites à un proche où vous allez.
+
+Assistance : birthchathelp@gmail.com

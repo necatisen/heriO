@@ -6,9 +6,9 @@ Bu klasördeki her şey Play Console'a doğrudan yüklenebilir.
 |---|---|
 | `play-store-icon-512.png` | Mağazada bulunma → Ana mağaza girişi → **Uygulama simgesi** (512×512) |
 | `feature-graphic-1024x500.png` | Ana mağaza girişi → **Öne çıkan grafik** |
-| `screenshots/phone/<dil>/` | **Telefon ekran görüntüleri** (1080×1920, 7 adet) |
-| `screenshots/tablet7/<dil>/` | **7 inç tablet ekran görüntüleri** (1200×1920) |
-| `screenshots/tablet10/<dil>/` | **10 inç tablet ekran görüntüleri** (1600×2560) |
+| `screenshots-v24/phone/<dil>/` | **Telefon ekran görüntüleri** (1080×1920, 8 adet) |
+| `screenshots-v24/tablet7/<dil>/` | **7 inç tablet ekran görüntüleri** (1200×1920) |
+| `screenshots-v24/tablet10/<dil>/` | **10 inç tablet ekran görüntüleri** (1600×2560) |
 | `listing.json` | Uygulama adı, kısa açıklama, tam açıklama — 7 dil |
 
 Dil kodları: `tr` Türkçe · `en` İngilizce (ABD) · `de` Almanca · `fr` Fransızca · `es` İspanyolca (İspanya) · `ru` Rusça · `ar` Arapça.
@@ -23,7 +23,7 @@ Güncel set: `screenshots-v24/` (8 ekran, yalnızca yerelde; git dışı). Yenid
 
 Play Console → **Uygulama oluştur**
 - Uygulama adı: **Birthchat**
-- Varsayılan dil: **Türkçe – tr-TR** (veya İngilizce – en-US)
+- Varsayılan dil: **İngilizce – en-US** (global yayın; dili listede olmayanlar bunu görür)
 - Uygulama / Oyun: **Uygulama** · Ücretsiz / Ücretli: **Ücretsiz**
 - Beyanları işaretle → Oluştur.
 
@@ -79,7 +79,7 @@ Not: Veriler Supabase (AB / Frankfurt) üzerinde işlenir; bu bir "hizmet sağla
 ## 5. Mağaza girişi
 
 Mağazada bulunma → **Ana mağaza girişi**
-- Metinler: `listing.json` → `tr` (varsayılan dil). Diğer diller için **Çeviriler → Kendi çevirilerimi ekle** ile `en`, `de`, `fr`, `es`, `ru`, `ar` bloklarını yapıştır.
+- Metinler: `listing-texts/<dil>.txt` (kopyala-yapıştır; kaynak `listing.json`). Varsayılan dil `en-US`; diğerleri **Çeviriler → Kendi çevirilerimi ekle** ile. `es-ES.txt` es-419 için de kullanılır.
 - Grafikler: simge, öne çıkan grafik, her dil için telefon + 7" + 10" tablet ekran görüntüleri.
 - Kategori: **Tanışma (Dating)** · İletişim e-postası: `birthchathelp@gmail.com`
 - Gizlilik politikası URL'si yukarıdakiyle aynı.

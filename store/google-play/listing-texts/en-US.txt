@@ -1,0 +1,40 @@
+﻿===== UYGULAMA ADI =====
+Birthchat: Meet, Match & Chat
+
+===== KISA AÇIKLAMA =====
+Find your birthday twin, join plans, see your match score and chat.
+
+===== TAM AÇIKLAMA =====
+Birthchat is a dating and chat app for meeting people through shared birthdays, shared plans and shared interests.
+
+🎂 BIRTHDAY TWINS
+Find people born on the same day as you and send a birthday note. If they say thanks, a chat opens. Appearing in the twins list is your choice, and others never see your date of birth on your profile.
+
+📅 MEET WITH A PLAN
+Coffee, a concert or a board game night? Share your plan or ask to join one. You choose who to accept, and the chat opens after that.
+
+✨ MATCH SCORE
+Swipe, like and match. See how well you fit based on relationship goals, age, city and lifestyle, and why you matched.
+
+🛡️ BLUE BADGE WITH FACE VERIFICATION
+Turn your head, blink, smile: complete the liveness check and get a blue badge. Verification is optional and your selfie is not stored.
+
+💬 SIMPLE CHAT
+Send messages and photos, reply, react with emoji and see when your message is read. Not a good fit? Close the chat politely.
+
+🔐 YOU ARE IN CONTROL
+• Block or report people; moderators review reports
+• Protect your account with optional two-step verification
+• Delete your account in the app whenever you want
+
+❤️ WHO LIKES YOU?
+See who liked you, who you liked and who visited your profile.
+
+🌍 7 LANGUAGES
+Türkçe, English, Deutsch, Français, Español, Русский and العربية.
+
+Birthchat is for adults aged 18 and over only. Our database is hosted in the European Union. Your data is not sold or shared for advertising.
+
+Please meet in public places and tell someone you trust where you are going.
+
+Support: birthchathelp@gmail.com

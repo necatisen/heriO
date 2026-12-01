@@ -1,0 +1,40 @@
+﻿===== UYGULAMA ADI =====
+Birthchat: Tanış ve Sohbet Et
+
+===== KISA AÇIKLAMA =====
+Doğum günü ikizini bul, planlara katıl, uyumunu gör ve sohbet et.
+
+===== TAM AÇIKLAMA =====
+Birthchat; ortak doğum günleri, ortak planlar ve ortak ilgi alanları üzerinden yeni insanlarla tanışabileceğin bir tanışma ve sohbet uygulamasıdır.
+
+🎂 DOĞUM GÜNÜ İKİZLERİ
+Seninle aynı gün doğanları bul, doğum günü notu gönder. Teşekkür ederlerse sohbet açılır. İkizler listesinde görünmek senin seçimin; doğum tarihin profilinde başkalarına gösterilmez.
+
+📅 PLAN İLE TANIŞ
+Kahve, konser ya da kutu oyunu gecesi mi? Planını paylaş veya bir plana katılmak iste. Kimi kabul edeceğini sen seçersin, sohbet ondan sonra açılır.
+
+✨ UYUM PUANI
+Kaydır, beğen ve eşleş. İlişki hedefi, yaş, şehir ve yaşam tarzına göre uyumunu ve neden eşleştiğinizi gör.
+
+🛡️ YÜZ DOĞRULAMA İLE MAVİ ROZET
+Başını çevir, göz kırp, gülümse: canlılık testini tamamla, mavi rozet al. Doğrulama isteğe bağlıdır ve selfien saklanmaz.
+
+💬 SADE SOHBET
+Mesaj ve fotoğraf gönder, yanıt ver, emojiyle tepki göster, mesajının okunduğunu gör. Uyuşmadınız mı? Sohbeti kibarca kapat.
+
+🔐 KONTROL SENDE
+• İstemediğin kişiyi engelle ya da şikâyet et; şikâyetleri moderatörler inceler
+• İsteğe bağlı iki adımlı doğrulamayla hesabını koru
+• Hesabını istediğin zaman uygulamadan sil
+
+❤️ SENİ KİM BEĞENDİ?
+Seni beğenenleri, beğendiklerini ve profil ziyaretçilerini gör.
+
+🌍 7 DİL
+Türkçe, English, Deutsch, Français, Español, Русский ve العربية.
+
+Birthchat yalnızca 18 yaş ve üzeri içindir. Veritabanımız Avrupa Birliği’nde barındırılır. Verilerin satılmaz ve reklam için paylaşılmaz.
+
+Buluşmalar için herkese açık yerleri seç ve güvendiğin birine nereye gittiğini söyle.
+
+Destek: birthchathelp@gmail.com
