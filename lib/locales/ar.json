@@ -1083,5 +1083,17 @@
   "Çok sık denedin. Lütfen bir dakika sonra tekrar dene.": "محاولات كثيرة. انتظر دقيقة.",
   "Kod hatalı ya da süresi dolmuş. Uygulamadaki güncel kodu gir.": "الرمز غير صحيح أو منتهي. أدخل الرمز الحالي من التطبيق.",
   "Çok fazla deneme. Biraz bekleyip tekrar dene.": "محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.",
-  "6 haneli kodu gir.": "أدخل الرمز المكوّن من 6 أرقام."
+  "6 haneli kodu gir.": "أدخل الرمز المكوّن من 6 أرقام.",
+  "Ocak": "يناير",
+  "Şubat": "فبراير",
+  "Mart": "مارس",
+  "Nisan": "أبريل",
+  "Mayıs": "مايو",
+  "Haziran": "يونيو",
+  "Temmuz": "يوليو",
+  "Ağustos": "أغسطس",
+  "Eylül": "سبتمبر",
+  "Ekim": "أكتوبر",
+  "Kasım": "نوفمبر",
+  "Aralık": "ديسمبر"
 }

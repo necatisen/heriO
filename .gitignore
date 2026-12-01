@@ -74,3 +74,6 @@ yarn-error.*
 
 # Firebase config (push notifications)
 google-services.json
+
+# Large generated store images (kept locally)
+store/google-play/screenshots-v24/

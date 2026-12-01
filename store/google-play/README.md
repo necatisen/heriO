@@ -14,7 +14,7 @@ Bu klasördeki her şey Play Console'a doğrudan yüklenebilir.
 Dil kodları: `tr` Türkçe · `en` İngilizce (ABD) · `de` Almanca · `fr` Fransızca · `es` İspanyolca (İspanya) · `ru` Rusça · `ar` Arapça.
 
 Ekran görüntüleri uygulamanın **gerçek arayüzünden** alınır (örnek hesaplar, çizim avatarlar — DiceBear "notionists", CC0).
-Yeniden üretmek için: ham görüntüler → `node scripts/generate-store-screenshots.cjs <ham-klasör>`.
+Güncel set: `screenshots-v24/` (8 ekran, yalnızca yerelde; git dışı). Yeniden üretmek için: ham görüntüler → `node scripts/generate-store-screenshots.cjs <ham-klasör> [çıktı-klasörü]`.
 İkon ve öne çıkan grafik: `node scripts/generate-brand-assets.mjs`.
 
 ---

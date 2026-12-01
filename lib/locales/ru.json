@@ -1075,7 +1075,7 @@
   "Google Authenticator, Microsoft Authenticator veya benzeri bir uygulama kullan. Uygulama bu telefondaysa aşağıdaki butona dokun.": "Используйте Google Authenticator, Microsoft Authenticator или похожее приложение. Если оно на этом телефоне, нажмите кнопку ниже.",
   "Uygulama bulunamadı": "Приложение не найдено",
   "Önce Play Store’dan Google Authenticator’ı yükle, sonra tekrar dene ya da anahtarı elle gir.": "Сначала установите Google Authenticator из Play Маркета и повторите или введите ключ вручную.",
-  "Doğrulama uygulamasında aç": "Открыть в приложении-аутентификаторе",
+  "Doğrulama uygulamasında aç": "Открыть в приложении",
   "Uygulama başka bir cihazdaysa bu kodu tara ya da anahtarı elle gir:": "Если приложение на другом устройстве, отсканируйте код или введите ключ:",
   "Uygulamadaki 6 haneli kodu gir": "Введите 6-значный код из приложения",
   "Açarsan, şifren başkasının eline geçse bile telefonundaki doğrulama uygulamasının kodu olmadan hesabına girilemez.": "Если включить, никто не войдёт в аккаунт без кода из приложения, даже зная пароль.",
@@ -1083,5 +1083,17 @@
   "Çok sık denedin. Lütfen bir dakika sonra tekrar dene.": "Слишком часто. Подождите минуту.",
   "Kod hatalı ya da süresi dolmuş. Uygulamadaki güncel kodu gir.": "Код неверный или устарел. Введите текущий код из приложения.",
   "Çok fazla deneme. Biraz bekleyip tekrar dene.": "Слишком много попыток. Подождите и повторите.",
-  "6 haneli kodu gir.": "Введите 6-значный код."
+  "6 haneli kodu gir.": "Введите 6-значный код.",
+  "Ocak": "января",
+  "Şubat": "февраля",
+  "Mart": "марта",
+  "Nisan": "апреля",
+  "Mayıs": "мая",
+  "Haziran": "июня",
+  "Temmuz": "июля",
+  "Ağustos": "августа",
+  "Eylül": "сентября",
+  "Ekim": "октября",
+  "Kasım": "ноября",
+  "Aralık": "декабря"
 }

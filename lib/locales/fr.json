@@ -1075,7 +1075,7 @@
   "Google Authenticator, Microsoft Authenticator veya benzeri bir uygulama kullan. Uygulama bu telefondaysa aşağıdaki butona dokun.": "Utilisez Google Authenticator, Microsoft Authenticator ou une application similaire. Si elle est sur ce téléphone, touchez le bouton ci-dessous.",
   "Uygulama bulunamadı": "Aucune application trouvée",
   "Önce Play Store’dan Google Authenticator’ı yükle, sonra tekrar dene ya da anahtarı elle gir.": "Installez d’abord Google Authenticator depuis le Play Store, puis réessayez ou saisissez la clé à la main.",
-  "Doğrulama uygulamasında aç": "Ouvrir dans l’application d’authentification",
+  "Doğrulama uygulamasında aç": "Ouvrir dans l’application",
   "Uygulama başka bir cihazdaysa bu kodu tara ya da anahtarı elle gir:": "Si l’application est sur un autre appareil, scannez ce code ou saisissez la clé :",
   "Uygulamadaki 6 haneli kodu gir": "Saisissez le code à 6 chiffres de l’application",
   "Açarsan, şifren başkasının eline geçse bile telefonundaki doğrulama uygulamasının kodu olmadan hesabına girilemez.": "Une fois activée, personne ne peut accéder à votre compte sans le code de votre application, même avec votre mot de passe.",
@@ -1083,5 +1083,17 @@
   "Çok sık denedin. Lütfen bir dakika sonra tekrar dene.": "Trop de tentatives. Patientez une minute.",
   "Kod hatalı ya da süresi dolmuş. Uygulamadaki güncel kodu gir.": "Code incorrect ou expiré. Saisissez le code actuel de l’application.",
   "Çok fazla deneme. Biraz bekleyip tekrar dene.": "Trop de tentatives. Patientez puis réessayez.",
-  "6 haneli kodu gir.": "Saisissez le code à 6 chiffres."
+  "6 haneli kodu gir.": "Saisissez le code à 6 chiffres.",
+  "Ocak": "janvier",
+  "Şubat": "février",
+  "Mart": "mars",
+  "Nisan": "avril",
+  "Mayıs": "mai",
+  "Haziran": "juin",
+  "Temmuz": "juillet",
+  "Ağustos": "août",
+  "Eylül": "septembre",
+  "Ekim": "octobre",
+  "Kasım": "novembre",
+  "Aralık": "décembre"
 }
