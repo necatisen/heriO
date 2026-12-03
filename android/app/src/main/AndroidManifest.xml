@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <!-- Approximate location is enough (distance in Discover/Likes, rounded to ~1 km on the server). expo-location adds FINE; remove it. -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
   <uses-permission android:name="android.permission.CAMERA"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
@@ -35,5 +36,7 @@
         <data android:scheme="birthchat"/>
       </intent-filter>
     </activity>
+    <!-- Background location is not used. -->
+    <service android:name="expo.modules.location.services.LocationTaskService" tools:node="remove"/>
   </application>
 </manifest>
