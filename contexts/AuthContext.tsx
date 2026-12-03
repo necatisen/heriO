@@ -221,7 +221,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
-      email,
+      // Keyboards often add a space after a suggested email.
+      email: email.trim(),
       password,
     });
     if (error) throw error;
@@ -233,7 +234,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     userData: Partial<Profile>
   ) => {
     const { data, error } = await supabase.auth.signUp({
-      email,
+      email: email.trim(),
       password,
       options: {
         // Where the email confirmation link lands (must be listed in Supabase → Auth → URL Configuration).
