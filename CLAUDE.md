@@ -66,9 +66,4 @@ Expo 55 / React Native 0.83 tanışma ve sohbet uygulaması.
 - Güvenlik (2026-11-28 denetimi): migration'lar `20261128120000_security_hardening` (anon erişimi kapalı, `messages_guard`/`chat_sessions_guard`, konum ~1 km yuvarlanır, depolama listesi kapalı) ve `20261128140000_abuse_guards` (`notifications_guard`/`friends_guard`: başkasına bildirim/eşleşme sadece gerçek ilişkiyle; bildirimdeki isim profilden). Trigger'lar sadece uygulama isteklerini (`authenticated`) kısıtlar. Yeni bildirim türü eklersen `notifications_guard`'a da ekle.
 - E-posta: Auth SMTP = Gmail uygulama şifresi (Supabase → Authentication → SMTP, port 587). Şablonlar `store/email-templates/`. Giriş ekranında "Onay e-postasını tekrar gönder" (`lib/authEmail.ts`).
 - İki adımlı doğrulama (isteğe bağlı, TOTP): `lib/mfa.ts`, `app/security/two-factor.tsx`, giriş adımı `app/auth/mfa.tsx` (girişten sonra ve sekme açılışında kontrol). Sunucu zorunluluğu `20261128160000_mfa_enforce` (`mfa_ok()` restrictive policy; `app_config` hariç). Yeni tablo eklersen ona da `mfa_required` policy ekle.
-- Konum: yalnızca yaklaşık konum (`ACCESS_COARSE_LOCATION`). `expo-location`ın
-eklediği
-ve
-arka
-plan
-manifestte `tools:node="remove"` ile çıkarılır (Play konum beyanı gerekmesin).
+- Konum: yalnızca yaklaşık konum (`ACCESS_COARSE_LOCATION`). `expo-location`ın eklediği `ACCESS_FINE_LOCATION` ve arka plan `LocationTaskService` manifestte `tools:node="remove"` ile çıkarılır (Play konum beyanı gerekmesin).
