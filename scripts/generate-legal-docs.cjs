@@ -123,9 +123,52 @@ const confirmedBody = CONFIRMED.map(([l, title, text]) => {
   const block = `## ✅ ${title}\n\n${text}`;
   return l === 'ar' ? `<div dir="rtl" markdown="1">\n\n${block}\n\n</div>` : block;
 }).join('\n\n---\n\n');
+// Link expired or already used (Supabase adds ?error_description=…).
+const LINK_ERROR = [
+  ['en', 'This link is invalid or has expired', 'If you already confirmed your email, just sign in in the app. Otherwise ask for a new email on the app’s sign-in screen ("Resend confirmation email").'],
+  ['tr', 'Bu bağlantı geçersiz veya süresi dolmuş', 'E-postanı zaten onayladıysan uygulamada giriş yapman yeterli. Onaylamadıysan uygulamanın giriş ekranından yeni bir onay e-postası iste ("Onay e-postasını tekrar gönder").'],
+  ['de', 'Dieser Link ist ungültig oder abgelaufen', 'Wenn du deine E-Mail schon bestätigt hast, melde dich einfach in der App an. Sonst fordere auf dem Anmeldebildschirm der App eine neue Bestätigungs-E-Mail an.'],
+  ['fr', 'Ce lien est invalide ou a expiré', "Si vous avez déjà confirmé votre e-mail, connectez-vous simplement dans l'application. Sinon, demandez un nouvel e-mail depuis l'écran de connexion de l'application."],
+  ['es', 'Este enlace no es válido o ha caducado', 'Si ya confirmaste tu correo, inicia sesión en la app. Si no, pide un nuevo correo de confirmación en la pantalla de inicio de sesión de la app.'],
+  ['ru', 'Ссылка недействительна или устарела', 'Если вы уже подтвердили почту, просто войдите в приложении. Иначе запросите новое письмо на экране входа в приложении.'],
+  ['ar', 'هذا الرابط غير صالح أو منتهي الصلاحية', 'إذا كنت قد أكدت بريدك بالفعل فسجّل الدخول في التطبيق. وإلا فاطلب رسالة تأكيد جديدة من شاشة تسجيل الدخول في التطبيق.'],
+];
+const linkErrorBody = LINK_ERROR.map(([l, title, text]) => {
+  const block = `## ⚠️ ${title}\n\n${text}`;
+  return l === 'ar' ? `<div dir="rtl" markdown="1">\n\n${block}\n\n</div>` : block;
+}).join('\n\n---\n\n');
+const OPEN_APP = { en: 'Open Birthchat', tr: "Birthchat'i aç", de: 'Birthchat öffnen', fr: 'Ouvrir Birthchat', es: 'Abrir Birthchat', ru: 'Открыть Birthchat', ar: 'افتح Birthchat' };
+// On an Android phone the page opens the app (birthchat://auth/callback?from=email&code=…), which signs
+// the user in with the one-time code (app/auth/callback.tsx). Older app versions just show their start
+// screen. Without the app installed, the intent opens the Play Store listing.
+const openAppScript = `<div id="open-app" style="display:none;text-align:center;margin:1.5em 0">
+<a id="open-app-btn" class="btn" href="#" style="font-size:1.1em">Open Birthchat</a>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  var get = function (k) { return q.get(k) || h.get(k); };
+  if (get('error_description') || get('error')) {
+    document.getElementById('confirmed').style.display = 'none';
+    document.getElementById('link-error').style.display = 'block';
+    return;
+  }
+  var code = get('code');
+  if (!code || !/android/i.test(navigator.userAgent)) return;
+  var labels = ${JSON.stringify(OPEN_APP)};
+  var lang = (navigator.language || 'en').slice(0, 2);
+  var url = 'intent://auth/callback?from=email&code=' + encodeURIComponent(code) +
+    '#Intent;scheme=birthchat;package=com.necatisen.birthchat;end';
+  var btn = document.getElementById('open-app-btn');
+  btn.textContent = labels[lang] || labels.en;
+  btn.href = url;
+  document.getElementById('open-app').style.display = 'block';
+  location.href = url;
+})();
+</script>`;
 fs.writeFileSync(
   path.join(site, 'email-confirmed.md'),
-  `---\ntitle: Birthchat – Email confirmed\n---\n\n${confirmedBody}\n\n---\n\n${SUPPORT_EMAIL}\n`
+  `---\ntitle: Birthchat – Email confirmed\n---\n\n<div id="confirmed" markdown="1">\n\n${confirmedBody}\n\n</div>\n\n<div id="link-error" style="display:none" markdown="1">\n\n${linkErrorBody}\n\n</div>\n\n${openAppScript}\n\n---\n\n${SUPPORT_EMAIL}\n`
 );
 
 fs.writeFileSync(

@@ -14,7 +14,7 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import { useRouter, type Href } from 'expo-router';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Mail, Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
@@ -44,6 +44,11 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  // Opened from the "email confirmed" page on a phone where the one-time code could not sign in.
+  const { confirmed } = useLocalSearchParams<{ confirmed?: string }>();
+  useEffect(() => {
+    if (confirmed === '1') setSuccess(L('E-postan onaylandı. Şimdi e-posta adresin ve şifrenle giriş yap.', 'Your email is confirmed. Now sign in with your email and password.'));
+  }, [confirmed]);
   // Unconfirmed account: offer to send the confirmation email again (with a cooldown).
   const [needsConfirm, setNeedsConfirm] = useState(false);
   const [resendIn, setResendIn] = useState(0);

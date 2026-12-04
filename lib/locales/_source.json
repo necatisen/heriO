@@ -267,6 +267,7 @@
  "Şifre sıfırlama bağlantısı için e-posta adresinizi girin": "Enter your email to receive a password reset link",
  "Gönderiliyor...": "Sending...",
  "Şifrenizi hatırladınız mı?": "Remember your password?",
+ "E-postan onaylandı. Şimdi e-posta adresin ve şifrenle giriş yap.": "Your email is confirmed. Now sign in with your email and password.",
  "Onay e-postası {0} adresine tekrar gönderildi. Gelen kutunu ve spam klasörünü kontrol et.": "We sent the confirmation email to {0} again. Check your inbox and spam folder.",
  "E-posta gönderilemedi.": "Could not send the email.",
  "Lütfen tüm alanları doldurun": "Please fill in all fields",
