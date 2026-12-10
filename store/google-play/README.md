@@ -47,12 +47,16 @@ Paket adı ilk AAB yüklendiğinde kesinleşir: **com.necatisen.birthchat**.
 
 ## 3. İçerik derecelendirmesi anketi (IARC)
 
-- Kategori: **Sosyal ağ / iletişim** (Social or communication)
-- Kullanıcılar birbiriyle etkileşim kuruyor / içerik paylaşıyor: **Evet**
-- Kullanıcı konumu paylaşılıyor: **Hayır** (yalnızca yaklaşık mesafe gösteriliyor, kesin konum paylaşılmıyor)
-- Dijital ürün satın alımı: **Evet** (Premium / kredi)
-- Şiddet, cinsellik, kumar, uyuşturucu içeriği: **Hayır** (uygunsuz içerik kurallarla yasak, şikâyet + engelleme var)
-- Sonuç genellikle **PEGI 12–16 / "Users Interact"** çıkar; hedef kitle 18+ olarak ayrıca belirtilir.
+2026-12-10: Üretim sürümü "Content Ratings" gerekçesiyle reddedildi (açıklamada tanışma uygulaması yazıyor, derece buna uymuyordu). Doğru cevaplar:
+
+- Mağaza ayarları → Kategori: **Tanışma (Dating)**, etiketler: Dating / Chat / Social
+- Anket kategorisi: **Sosyal ağ / iletişim** (Social or communication)
+- Kullanıcılar etkileşim kuruyor, mesaj/fotoğraf paylaşıyor: **Evet** · tanımadıkları kişilerle iletişim: **Evet**
+- Konum başkalarıyla paylaşılıyor: **Evet** (yaklaşık mesafe gösteriliyor)
+- Tanışma / romantik ilişki / yüz yüze buluşma soruları: **Evet**
+- Dijital satın alma: **Hayır** (ödemeler kapalı; açılınca Evet yapıp anketi yenile)
+- Şiddet, kumar, uyuşturucu: **Hayır**
+- Beklenen sonuç: **18+ / Mature**. Hedef kitle zaten yalnızca 18+.
 
 ## 4. Veri güvenliği formu
 
