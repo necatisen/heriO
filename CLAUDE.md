@@ -45,6 +45,7 @@ Expo 55 / React Native 0.83 tanışma ve sohbet uygulaması.
 
 - SQL: `npx supabase db query --linked "<sql>"`. Şema: `supabase/schema_birthchat.sql` (canlı veritabanından üretildi).
 - `storage.objects` SQL ile silinemez; dosya silme Storage API ile (bkz. `supabase/functions/delete-account`).
+- Yönetici olarak hesap silme (ör. test hesapları): `node scripts/admin-delete-users.cjs` (liste) → `--delete e-posta,… [--yes]`. Uygulamadaki "Hesabı sil" ile aynı `delete-account` fonksiyonunu kullanır; personel ve inceleme hesabı korunur. `SUPABASE_SERVICE_ROLE_KEY` ortam değişkeni gerekir.
 - Edge function'lar varsayılan JWT kontrolüyle deploy edilir (`npx supabase functions deploy <ad> --use-api`).
 - Yüz doğrulama: telefonda ML Kit canlılık testi; geçerse `verification-pipeline` otomatik onaylar (`verified`). Azure Face anahtarı tanımlanırsa ek olarak selfie ↔ profil fotoğrafı eşleştirmesi yapılır. Selfie **saklanmaz** (biyometrik veri); başlamadan önce biyometrik açık rıza alınır.
 - Ödemeler: `app_config.payments_enabled` (şu an `false`) → mağaza gizli, herkes premium gibi (`lib/payments.ts`, `lib/subscription.ts`). İstemci `subscriptions`/`credits` tablolarına yazamaz; açmadan önce Google Play Billing + sunucu doğrulaması gerekir (`app/store/fake-payment.tsx` artık çalışmaz).
